@@ -27,13 +27,13 @@ variable "vm_template" {
 }
 
 variable "gateway" {
-  type        = string
-  default     = "192.168.1.1"
+  type    = string
+  default = "192.168.1.1"
 }
 
 variable "bridge" {
-  type        = string
-  default     = "vmbr0"
+  type    = string
+  default = "vmbr0"
 }
 
 variable "ssh_public_key" {
@@ -42,11 +42,11 @@ variable "ssh_public_key" {
 }
 
 variable "ci_user" {
-  type        = string
-  default     = "ubuntu"
+  type    = string
+  default = "ubuntu"
 }
 
 variable "nameserver" {
-  type        = string
-  default     = "8.8.8.8"
+  type    = string
+  default = "8.8.8.8"
 }

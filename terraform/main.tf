@@ -41,14 +41,14 @@ resource "proxmox_vm_qemu" "k8s_nodes" {
   cores   = each.value.cores
   sockets = 1
   memory  = each.value.memory
-  cpu     = "host"
+  cpu_type = "host"
 
   disk {
-    slot    = "scsi0"
-    size    = each.value.disk
-    type    = "disk"
-    storage = "local-lvm"
-    iothread = 1
+    slot     = "scsi0"
+    size     = each.value.disk
+    type     = "disk"
+    storage  = "local-lvm"
+    iothread = true
   }
 
   network {
@@ -71,13 +71,13 @@ resource "proxmox_vm_qemu" "k8s_nodes" {
 
 resource "local_file" "inventory_ini" {
   filename = "${path.module}/../ansible/inventory/hosts.ini"
-  content  = templatefile("${path.module}/inventory.tmpl", {
-    master_name = "k8s-master"
-    master_ip   = split("/", local.vms["k8s-master"].ip)[0]
+  content = templatefile("${path.module}/inventory.tmpl", {
+    master_name  = "k8s-master"
+    master_ip    = split("/", local.vms["k8s-master"].ip)[0]
     worker1_name = "k8s-worker1"
     worker1_ip   = split("/", local.vms["k8s-worker1"].ip)[0]
     worker2_name = "k8s-worker2"
     worker2_ip   = split("/", local.vms["k8s-worker2"].ip)[0]
-    ssh_user    = var.ci_user
+    ssh_user     = var.ci_user
   })
 }
