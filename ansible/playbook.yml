@@ -1,0 +1,19 @@
+---
+- name: Common preparation for all nodes
+  hosts: k8s_cluster
+  become: true
+  roles:
+    - common
+    - containerd
+
+- name: Bootstrap Kubernetes control plane
+  hosts: k8s_master
+  become: true
+  roles:
+    - kube-master
+
+- name: Join Kubernetes workers
+  hosts: k8s_workers
+  become: true
+  roles:
+    - kube-worker
