@@ -36,8 +36,9 @@ resource "proxmox_virtual_environment_vm" "k8s_nodes" {
   node_name = var.target_node
   vm_id     = each.value.vm_id
 
-  started = true
-  on_boot = true
+  started    = true
+  on_boot    = true
+  boot_order = ["scsi0"]
 
   clone {
     vm_id = var.template_vmid
