@@ -17,18 +17,24 @@ variable "pm_password" {
 variable "target_node" {
   type        = string
   description = "Nom du noeud Proxmox"
-  default     = "pve"
+  default     = "homelab"
 }
 
-variable "vm_template" {
+variable "template_vmid" {
+  type        = number
+  description = "VMID du template cloud-init Proxmox"
+  default     = 9000
+}
+
+variable "datastore_id" {
   type        = string
-  description = "Nom du template cloud-init Proxmox"
-  default     = "ubuntu-2404-cloudinit-template"
+  description = "Datastore Proxmox"
+  default     = "local-lvm"
 }
 
 variable "gateway" {
   type    = string
-  default = "192.168.1.1"
+  default = "192.168.1.254"
 }
 
 variable "bridge" {
@@ -48,5 +54,5 @@ variable "ci_user" {
 
 variable "nameserver" {
   type    = string
-  default = "8.8.8.8"
+  default = "192.168.1.254"
 }
