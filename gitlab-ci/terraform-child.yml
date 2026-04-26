@@ -1,0 +1,25 @@
+stages:
+  - validate
+  - plan
+
+terraform-validate:
+  stage: validate
+  image: hashicorp/terraform:1.8
+  script:
+    - cd proxmox/terraform
+    - terraform init -backend=false
+    - terraform fmt -check -recursive
+    - terraform validate
+
+terraform-plan:
+  stage: plan
+  image: hashicorp/terraform:1.8
+  script:
+    - cd proxmox/terraform
+    - terraform init
+    - terraform plan
+  artifacts:
+    when: always
+    paths:
+      - proxmox/terraform/
+    expire_in: 1 day
