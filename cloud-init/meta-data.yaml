@@ -1,0 +1,2 @@
+instance-id: iid-k8s-node
+local-hostname: kubenode

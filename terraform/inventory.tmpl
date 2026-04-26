@@ -1,0 +1,14 @@
+[k8s_master]
+${master_name} ansible_host=${master_ip}
+
+[k8s_workers]
+${worker1_name} ansible_host=${worker1_ip}
+${worker2_name} ansible_host=${worker2_ip}
+
+[k8s_cluster:children]
+k8s_master
+k8s_workers
+
+[all:vars]
+ansible_user=${ssh_user}
+ansible_python_interpreter=/usr/bin/python3

@@ -1,0 +1,17 @@
+---
+- name: Read join command from master
+  slurp:
+    src: /tmp/kubeadm_join_cmd.sh
+  delegate_to: "{{ groups['k8s_master'][0] }}"
+  register: join_script
+
+- name: Write join script locally
+  copy:
+    dest: /tmp/kubeadm_join_cmd.sh
+    content: "{{ join_script.content | b64decode }}"
+    mode: '0755'
+
+- name: Join worker to cluster
+  command: bash /tmp/kubeadm_join_cmd.sh
+  args:
+    creates: /etc/kubernetes/kubelet.conf
