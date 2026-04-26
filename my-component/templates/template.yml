@@ -1,0 +1,17 @@
+spec:
+  inputs:
+    job_name:
+      default: "terraform job"
+    stage:
+      default: build
+
+---
+
+"$[[ inputs.job_name ]]":
+  stage: $[[ inputs.stage ]]
+  image: hashicorp/terraform:latest
+  script:
+    - terraform --version
+    - terraform init
+    - terraform validate
+    - terraform plan
