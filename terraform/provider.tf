@@ -3,9 +3,10 @@ terraform {
 
   required_providers {
     proxmox = {
-      source  = "Telmate/proxmox"
-      version = "3.0.1-rc8"
+      source  = "bpg/proxmox"
+      version = "~> 0.73"
     }
+
     local = {
       source  = "hashicorp/local"
       version = "~> 2.5"
@@ -14,11 +15,8 @@ terraform {
 }
 
 provider "proxmox" {
-  pm_api_url          = var.pm_api_url
-  pm_user             = var.pm_user
-  pm_password         = var.pm_password
-  pm_tls_insecure     = true
-  pm_parallel         = 2
-  pm_timeout          = 600
-  pm_log_enable       = false
+  endpoint = var.pm_api_url
+  username = var.pm_user
+  password = var.pm_password
+  insecure = true
 }
